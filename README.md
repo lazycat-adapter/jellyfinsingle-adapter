@@ -1,0 +1,2 @@
+# jellyfinsingle-adapter
+LazyCat adapter for jellyfin/jellyfin (Cloner f8c5a7dc1f958a9bf5342124c8a982e9619b15f91da39e911b37b0c03b424bbe)
