@@ -1,0 +1,59 @@
+version: 2
+
+project:
+  root: .
+  build_config: lzc-build.yml
+  package_file: package.yml
+  output: dist/cloud.lazycat.app.jellyfinsingle.lpk
+  target_arch: amd64
+
+source:
+  kind: oci
+  image: ghcr.io/jellyfin/jellyfin
+  select:
+    strategy: semver-tag
+    channel: stable
+    sort: numeric
+    tag_regex: '^[0-9]+\.[0-9]+$'
+    exclude_regex: '(?i)(test|alpha|beta|rc|dev|preview|canary|nightly)'
+    version_regex: '^(?P<version>(?P<major>[0-9]+)\.(?P<minor>[0-9]+))$'
+    version_template: '{major}.{minor}.0'
+
+changelog:
+  mode: command
+  command: |
+    printf '<!-- lang:zh -->\n同步上游官方镜像 `ghcr.io/jellyfin/jellyfin:%s` 至懒猫商店版本 %s。\n<!-- lang:en -->\nUpdate upstream official image `ghcr.io/jellyfin/jellyfin:%s` to LazyCat Store version %s.\n' "$LAZYCAT_SOURCE_VERSION" "$LAZYCAT_APPLICATION_VERSION" "$LAZYCAT_SOURCE_VERSION" "$LAZYCAT_APPLICATION_VERSION"
+
+state:
+  file: .lazycat-action.lock.yml
+
+update:
+  strategy: publish
+  allow_downgrade: false
+
+build:
+  run_buildscript: false
+  compat_check: strict
+  prepare:
+    mode: passthrough
+
+images:
+  - id: jellyfin
+    target: service
+    service: jellyfin
+    source: ghcr.io/jellyfin/jellyfin
+    delivery:
+      mode: lazycat
+
+stores:
+  official:
+    enabled: true
+    skip_if_version_exists: true
+    continue_if_newer_version: true
+    create_if_missing: false
+    changelog_locales: [zh, en]
+    retry:
+      enabled: true
+      max_attempts: 5
+      initial_delay: 2s
+      max_delay: 30s

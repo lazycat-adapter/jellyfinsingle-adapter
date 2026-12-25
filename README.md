@@ -1,2 +1,8 @@
 # jellyfinsingle-adapter
-LazyCat adapter for jellyfin/jellyfin (Cloner f8c5a7dc1f958a9bf5342124c8a982e9619b15f91da39e911b37b0c03b424bbe)
+
+Jellyfin 官方镜像单服务版（从 AXY520/lazycat-autopublish 灰度迁移试点）。
+
+- **商店包名**：`cloud.lazycat.app.jellyfinsingle`
+- **上游项目**：https://github.com/jellyfin/jellyfin
+- **镜像来源**：`ghcr.io/jellyfin/jellyfin`（OCI 源，仅 767 tags）
+- **发布引擎**：`lazycat-adapter/lazycat-action@v1`（`compat_check: strict`）
