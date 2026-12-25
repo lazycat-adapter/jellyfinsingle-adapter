@@ -1,13 +1,11 @@
 package: cloud.lazycat.app.jellyfinsingle
-version: 12.4.0
+version: 12.4.1
 name: Jellyfin
 description: 一套多媒体应用程序软件套装
 author: Jellyfin
 license: GPL-2.0
 homepage: https://github.com/jellyfin/jellyfin
-
 min_os_version: "1.5.0"
-
 locales:
   zh-CN:
     name: Jellyfin
@@ -15,7 +13,6 @@ locales:
   en-US:
     name: Jellyfin
     description: A suite of multimedia applications
-
 permissions:
   required:
     - net.internet

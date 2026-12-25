@@ -54,7 +54,6 @@ application:
 
         if (username) ctx.flow.set("jf_pending_username", username);
         if (password) ctx.flow.set("jf_pending_password", password);
-
     - id: jellyfin-commit-password
       auth_required: false
       "on": response
@@ -74,7 +73,6 @@ application:
         if (typeof password === "string" && password.length > 0) {
           ctx.persist.set("jellyfin.password", password);
         }
-
     - id: jellyfin-login-autofill
       when:
         - /web/*#/login.html*
@@ -90,7 +88,6 @@ application:
               $persist: jellyfin.password
             userSelector: "#txtManualName"
             passwordSelector: "#txtManualPassword"
-
     - id: jellyfin-userprofile-current-password
       when:
         - /web/*#/userprofile.html*
@@ -103,15 +100,14 @@ application:
               $persist: jellyfin.password
             passwordSelector: "#txtCurrentPassword"
             autoSubmit: false
-
 services:
   jellyfin:
-    image: registry.lazycat.cloud/aixinyin/jellyfin/jellyfin:f2efb92fb6ed0381
+    # upstream: ghcr.io/jellyfin/jellyfin:12.4@sha256:7da5184caa38c553f219f6772476540081f392a68049e2b68c923f6daf877f8e
+    image: registry.lazycat.cloud/peter/jellyfin/jellyfin:7aec33e12f84b4ef
     binds:
       - /lzcapp/var/config:/config
       - /lzcapp/var/cache:/cache
       - /lzcapp/run/mnt/media:/media/
-
 ext_config:
   enable_document_access: true
   enable_media_access: true

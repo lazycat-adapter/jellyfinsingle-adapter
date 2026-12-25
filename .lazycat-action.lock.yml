@@ -1,0 +1,26 @@
+version: 2
+source:
+    kind: oci
+    version: "12.4"
+    ref: ghcr.io/jellyfin/jellyfin:12.4
+    revision: sha256:7da5184caa38c553f219f6772476540081f392a68049e2b68c923f6daf877f8e
+    tag: "12.4"
+    image: ghcr.io/jellyfin/jellyfin
+    application_version: 12.4.0
+fingerprint: sha256:6a86a0c8e63ef42f42a64fe525a1b221dc6bbdb3b61ef9c3baeb0bb288e594f9
+status: packaged
+images:
+    - id: jellyfin
+      source_ref: ghcr.io/jellyfin/jellyfin:12.4@sha256:7da5184caa38c553f219f6772476540081f392a68049e2b68c923f6daf877f8e
+      source_digest: sha256:7da5184caa38c553f219f6772476540081f392a68049e2b68c923f6daf877f8e
+      runtime_ref: registry.lazycat.cloud/peter/jellyfin/jellyfin:7aec33e12f84b4ef
+application:
+    package: cloud.lazycat.app.jellyfinsingle
+    version: 12.4.1
+    lpk_sha256: 01444e9e75f4d73f666379c1f2c3d1085088693aab1e293836bda9d084ddadd4
+    changelog: |-
+        <!-- lang:zh -->
+        同步上游官方镜像 `ghcr.io/jellyfin/jellyfin:12.4` 至懒猫商店版本 12.4.1。
+        <!-- lang:en -->
+        Update upstream official image `ghcr.io/jellyfin/jellyfin:12.4` to LazyCat Store version 12.4.1.
+packaged_at: 2026-12-25T20:36:33.34790999Z
